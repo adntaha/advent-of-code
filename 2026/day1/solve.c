@@ -29,39 +29,23 @@ int main() {
   
   fclose(f);
 
-  int firstLargestIndex;
-  int firstLargestValue = 0;
-  int secondLargestIndex;
-  int secondLargestValue = 0;
-  int thirdLargestIndex;
-  int thirdLargestValue = 0;
+  int index[3] = {0, 0, 0};
+  int value[3] = {0, 0, 0};
 
   for (int i = 0; i < 1000; i++) {
-    if (freq[i] <= thirdLargestValue) {
+    if (freq[i] <= value[2]) {
       continue;
     }
 
-    if (freq[i] < secondLargestValue) {
-      thirdLargestValue = freq[i];
-      thirdLargestIndex = i;
-      continue;
+    int j = 2;
+    while (j > 0 && freq[i] > value[j - 1]) {
+      value[j] = value[j - 1];
+      index[j] = index[j - 1];
+      j--;
     }
-
-    if (freq[i] < firstLargestValue) {
-      thirdLargestValue = secondLargestValue;
-      thirdLargestIndex = secondLargestIndex;
-      secondLargestValue = freq[i];
-      secondLargestIndex = i;
-      continue;
-    }
-
-    thirdLargestValue = secondLargestValue;
-    thirdLargestIndex = secondLargestIndex;
-    secondLargestValue = firstLargestValue;
-    secondLargestIndex = firstLargestIndex;
-    firstLargestValue = freq[i];
-    firstLargestIndex = i;
+    value[j] = freq[i];
+    index[j] = i;
   }
 
-  printf("%d\n", firstLargestIndex * secondLargestIndex * thirdLargestIndex);
+  printf("%d\n", index[0] * index[1] * index[2]);
 }
